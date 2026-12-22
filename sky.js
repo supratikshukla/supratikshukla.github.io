@@ -1,5 +1,5 @@
 /* The sky: sunrise to northern lights, painted by one small shader on the canvas behind the name.
-   Everything in it is soft, so it is painted at under half size and stretched. Stars, sun and moon are in world.js.
+   Everything in it is soft, so it is painted at under half size and stretched. The stars, sun and moon are in world.js.
    Exposes makeSky(canvas), which returns null when WebGL is missing.
    Its colours come from SCENES in world.js. */
 function makeSky(canvas) {
@@ -9,7 +9,7 @@ function makeSky(canvas) {
   const FS = `
   precision highp float;
   uniform vec2 R, sun; uniform vec3 z, m, l, g; uniform vec4 text;
-  uniform float t, ms, night, glow, rays, cloud, aur, slide, bow;
+  uniform float t, ms, night, glow, rays, cloud, aur, slide, bow, rad;
   float h(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
   float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * n(p); p = p * 2.03 + 17.; a *= .5; } return s; }
@@ -18,7 +18,7 @@ function makeSky(canvas) {
   void main() {
     vec2 q = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y), p = q / R; float asp = R.x / R.y;
     vec3 c = p.y < ms ? mix(z, m, smoothstep(0., ms, p.y)) : mix(m, l, smoothstep(ms, 1., p.y));
-    vec2 v = (q - sun) / min(R.y, R.x * 1.3); float ds = length(v);
+    vec2 v = (q - sun) / min(R.y, R.x * 1.3); float ds = max(0., length(v) - rad * .82);
     /* where the words are: keep small bright things out of the way */
     float words = smoothstep(text.x - .06, text.x + .03, p.x) * (1. - smoothstep(text.y - .03, text.y + .06, p.x)) * smoothstep(text.z - .05, text.z + .03, p.y) * (1. - smoothstep(text.w - .03, text.w + .05, p.y));
 
@@ -49,7 +49,7 @@ function makeSky(canvas) {
       c = mix(c, screen(c, mix(k, vec3(1.), .12) * .62), smoothstep(0., .16, b) * smoothstep(1., .84, b) * bow * (1. - smoothstep(.55, .95, p.y)) * (1. - words * .8));
       c = screen(c, vec3(1., .97, .85) * .10 * bow * smoothstep(.02, -.25, b) * (1. - words));
     }
-    c = screen(c, g * (exp(-ds * 6.) * .62 + exp(-ds * 2.1) * .30) * glow);
+    c = screen(c, g * (exp(-ds * 6.) * .62 + exp(-ds * 2.1) * .30) * glow * (1. - .38 * smoothstep(.12, .32, rad)));
     if (rays > .01) {
       float a = atan(v.y, v.x), r = n(vec2(a * 5.5 + 9., t * .06)) * .6 + n(vec2(a * 13. + 40., t * -.05)) * .4;
       c = screen(c, g * smoothstep(.42, .9, r) * exp(-ds * 1.5) * smoothstep(.06, .3, ds) * rays * (1. - words * .5));
@@ -67,7 +67,7 @@ function makeSky(canvas) {
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    at = {}; ['R', 'sun', 'text', 'z', 'm', 'l', 'g', 't', 'ms', 'night', 'glow', 'rays', 'cloud', 'aur', 'slide', 'bow'].forEach(n => { at[n] = gl.getUniformLocation(pr, n); });
+    at = {}; ['R', 'sun', 'text', 'z', 'm', 'l', 'g', 't', 'ms', 'night', 'glow', 'rays', 'cloud', 'aur', 'slide', 'bow', 'rad'].forEach(n => { at[n] = gl.getUniformLocation(pr, n); });
     return true;
   }
   if (!setup()) return null;
@@ -84,7 +84,7 @@ function makeSky(canvas) {
       const rgb = (n, c) => gl.uniform3f(at[n], c[0] / 255, c[1] / 255, c[2] / 255), f = (n, x) => gl.uniform1f(at[n], x);
       gl.uniform2f(at['R'], canvas.width, canvas.height); gl.uniform2f(at['sun'], v.orb[0] * S, v.orb[1] * S); gl.uniform4f(at['text'], ...v.text);
       rgb('z', v.z); rgb('m', v.m); rgb('l', v.l); rgb('g', v.g);
-      f('t', t % 3600); f('ms', v.ms); f('night', v.stars); f('glow', v.glow); f('rays', v.rays); f('cloud', v.cloud); f('aur', v.aur); f('slide', v.u * .22); f('bow', v.bow);
+      f('t', t % 3600); f('ms', v.ms); f('night', v.stars); f('glow', v.glow); f('rays', v.rays); f('cloud', v.cloud); f('aur', v.aur); f('slide', v.u * .22); f('bow', v.bow); f('rad', v.orb[2] * S / Math.min(canvas.height, canvas.width * 1.3));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   };

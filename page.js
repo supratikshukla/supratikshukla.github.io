@@ -4,6 +4,8 @@
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+  /* a colour that white letters can be read on: the same one, or a little darker */
+  const sign = h => { for (let k = 1; k > .5; k -= .02) { const d = '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join(''); if (on(h) !== '#ffffff' || lum(d) < .172) return d; } return h; };
   const on = h => lum(h) > .22 ? '#0d1b26' : '#ffffff';
   const url = w => SITE_ROOT + w[2] + '/';
   const thumb = w => 'thumbs/' + w[2].slice(0, 2) + '.webp';
@@ -42,8 +44,43 @@
   const px = n => { const g = PX[n], w = g[0].length, h = g.length, s = Math.max(w, h); return `<svg viewBox="${(w - s) / 2} ${(h - s) / 2} ${s} ${s}" shape-rendering="crispEdges" aria-hidden="true">${g.map((r, y) => r.replace(/([a-z])\1*/g, (m, c, x) => `<path fill="${PAL[c]}" d="M${x} ${y}h${m.length}v1h-${m.length}z"/>`).replace(/\./g, '')).join('')}</svg>`; };
   $$('[data-px]').forEach(e => { e.innerHTML = px(e.dataset.px); });
 
-  /* ---------- shop windows ---------- */
-  $('#row').innerHTML = WEBSITES.map(w => `<li class="shop" data-kind="${w[5]}" style="--c:${w[3]};--wall:${w[4]};--on-c:${on(w[3])};--on-wall:${on(w[4])}"><a href="${url(w)}" target="_blank" rel="noopener"><b>${esc(w[0])}</b><i></i><img src="${thumb(w)}" width="640" height="400" loading="lazy" alt="Home page of ${esc(w[0])}"><span>${esc(w[1])}</span><em></em></a></li>`).join('');
+  /* ---------- the street: every shop brings its own piece of floating ground ---------- */
+  const chance = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  const cells = (w, h, put) => { const by = {}; for (let y = 0; y < h; y++) for (let x = 0, run = 0; x < w; x += run) { const c = put(x, y); run = 1; while (x + run < w && put(x + run, y) === c) run++; if (c) by[c] = (by[c] || '') + `M${x} ${y}h${run}v1h-${run}z`; } return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${Object.entries(by).map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join('')}</svg>`; };
+  const sprite = rows => cells(rows[0].length, rows.length, (x, y) => PAL[rows[y][x]]);
+  const DECO = {
+    lamp: sprite(['..kkk..', '.kyyyk.', '.kywyk.', '.kyyyk.', '..kkk..', ...Array(13).fill('...k...'), '..kkk..', '.kkkkk.']),
+    plant: sprite(['...ggg...', '..ggpgg..', '.ggggggg.', '.gpggggg.', 'gggggpggg', '.ggggggg.', '..ggggg..', '....n....', '.ooooooo.', '.ooooooo.', '..ooooo..', '..ooooo..']),
+    cat: sprite(['o.o.......', 'ooo.....o.', 'oko......o', 'oooo.....o', '.fooooo.o.', '.foooooo..', '.fooooo...', '.oo..oo...']),
+    post: sprite(['.rrrr.', 'rrrrrr', 'rkkkkr', 'rrrrrr', 'rwwwwr', 'rwwwwr', 'rrrrrr', 'rrrrrr', '.dddd.'])
+  };
+  const PARADE = ['lamp', 'plant', 'lamp', 'cat', 'lamp', 'post', 'plant', 'lamp', 'cat', 'plant'];
+  /* 32 cells wide. The rock hangs in one long wave, so neighbours line up */
+  const ground = i => cells(32, 13, (x, y) => {
+    const g = i * 32 + x, r = chance(g * 3.7 + y * 91.3), drip = 4 + Math.floor(chance(g * 1.3) * 2.4), hang = 7.5 + Math.sin(g * .21) * 1.7 + Math.sin(g * .073 + 2) * 1.6 + (chance(Math.floor(g / 2) * 5.1) - .5) * 3;
+    if (y < 2) return y ? (x % 8 === 7 ? '#cfc4b0' : '#e6dcc9') : x % 8 === 7 ? '#ddd2bf' : '#f6eedf';
+    if (y === 2) return '#aaa191';
+    if (y === 3) return r > .8 ? '#b9e986' : '#9bd66a';
+    if (y < drip) return '#7dbb52';
+    if (y < 7) return r > .86 ? '#96664a' : r < .14 ? '#6a432f' : '#7f5239';
+    return y < hang + 1 ? ((g >> 1) % 2 ? '#8f8a9c' : '#7d788c') : '';
+  });
+  const BLOOMS = [['#ff6f91', '#ffd84d'], ['#ffffff', '#ff8fb0'], ['#ffb02e', '#ff5a4a'], ['#b98cff', '#ffffff'], ['#ff5a4a', '#ffd84d']];
+  const box = i => cells(44, 6, (x, y) => {
+    const r = chance(i * 71 + Math.floor(x / 2) * 9.1), top = 1 + Math.round(Math.sin(x * .9 + i * 2) * .6 + chance(i * 31 + Math.floor(x / 2) * 2.3) * .9 - .4);
+    if (y > 3) return x < 1 || x > 42 ? '' : y === 4 ? '#a06a45' : '#7d4f33';
+    if (x < 2 || x > 41 || y < top) return '';
+    return y < 3 && r > .52 && y - top < 2 ? BLOOMS[i % 5][r > .78 ? 1 : 0] : (x + y) % 3 ? '#5da64a' : '#4b8f3f';
+  });
+  $('#row').innerHTML = WEBSITES.map((w, i) => `<li class="shop" data-kind="${w[5]}" style="--c:${w[3]};--wall:${w[4]};--on-c:${on(w[3])};--sign:${sign(w[3])};--on-wall:${on(w[4])}"><a href="${url(w)}" target="_blank" rel="noopener"><b>${esc(w[0])}</b><i class="awning"></i><img src="${thumb(w)}" width="640" height="400" loading="lazy" alt="Home page of ${esc(w[0])}">${box(i).replace('<svg', '<svg class="box"')}<span>${esc(w[1])}</span><em></em></a><div class="ground">${ground(i)}<s class="${PARADE[i % 10]}">${DECO[PARADE[i % 10]]}</s></div></li>`).join('');
+  /* the sky behind it: clouds that turn gold on the way down, and the sun going into the last of them */
+  const sunCell = (x, y) => {
+    const d = Math.hypot(x, y); if (d > 1) return d < 1.16 ? 'rgb(255 226 150 / .42)' : d < 1.36 ? 'rgb(255 214 140 / .24)' : d < 1.6 ? 'rgb(255 214 140 / .12)' : '';
+    const q = Math.min(1, Math.max(0, (Math.floor((y + 1) * 5.5) / 11 - .12) / .8)), low = q * q * (3 - 2 * q), lit = (d < .5 ? .30 : d < .76 ? .14 : 0) * (1 - low * .85);
+    return `rgb(${[[255, 255], [236, 122], [150, 60]].map(([a, b]) => { const v = a + (b - a) * low; return Math.round(v + (255 - v) * lit); }).join(' ')})`;
+  };
+  $('.air').innerHTML = cells(80, 80, (x, y) => sunCell((x - 39.5) / 25, (y - 39.5) / 25))
+    + [[1.5, 82], [13, -7], [22, 78], [32, 22], [41, -5], [50, 70], [59, 30], [68, 82], [77, -6], [86, 60]].map(([y, x], i) => `<i style="top:${y}%;left:${x}%;--pic:url(clouds/cloud-${y > 48 ? 'gold' : 'day'}${i % 2 + 1}.webp);animation-delay:${-i * 11}s"></i>`).join('');
   const kinds = $('#kinds');
   kinds.innerHTML = [['all', 'All'], ...Object.entries(KINDS)].map(([k, v], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}">${v} (${k === 'all' ? WEBSITES.length : WEBSITES.filter(w => w[5] === k).length})</button>`).join('');
   const count = k => WEBSITES.filter(w => w[5] === k).length, KIND_PX = { food: 'cup', stay: 'heart', space: 'house', goods: 'gem', tech: 'chip' };
@@ -95,9 +132,12 @@
   }
 
   /* ---------- header colours ---------- */
+  /* the same colours as the background of #shops in style.css */
+  const SHOP_SKY = [[0, 0x1f6cc9], [.20, 0x57b4f2], [.40, 0xa4dcf4], [.53, 0xe9f4ee], [.68, 0xffe6ac], [.88, 0xffbe78], [1, 0xff9c66]].map(([y, c]) => [y, [c >> 16, c >> 8 & 255, c & 255]]);
   function header(top) {
     const s = shops.getBoundingClientRect(), solid = s.top < 30 && s.bottom > 30;
     bar.classList.toggle('solid', solid);
+    if (solid) { const q = Math.min(1, Math.max(0, (30 - s.top) / s.height)), n = SHOP_SKY.findIndex(k => q <= k[0]) || 1, [a, ca] = SHOP_SKY[n - 1], [b, cb] = SHOP_SKY[n], c = ca.map((v, i) => Math.round(v + (cb[i] - v) * (q - a) / (b - a))), h = '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); bar.style.setProperty('--shop-sky', h); bar.style.setProperty('--shop-ink', lum(h) > .1815 ? '#07040f' : '#ffffff'); }
     if (top) root.style.setProperty('--bar', lum('#' + top.map(v => v.toString(16).padStart(2, '0')).join('')) > .24 ? '#1c1230' : '#ffffff');
     root.classList.toggle('past', scrollY > innerHeight * .7);
     const mid = innerHeight * .5;

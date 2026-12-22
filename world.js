@@ -1,24 +1,24 @@
 /* The floating world. Exposes makeWorld(canvas), which returns null when WebGL is missing. */
 
 /* One entry per .stop section, in page order. clock is minutes after midnight.
-   Sky: z top, m middle (reached at ms), l horizon, g glow around the sun, d the square sun or moon.
-   orb is its place on screen as a share of width and height (tall: on phones). c1 to c3 colour the clouds: top, lit side, shaded side.
+   Sky: z top, m middle (reached at ms), l horizon, g glow around the sun, d the sun or moon and e the colour at its foot.
+   orb is its place on screen as a share of width and height, r its radius as a share of the height (tall, rt: on phones, where rt is a share of the width). c1 to c3 colour the clouds: top, lit side, shaded side.
    dust is what drifts in the air: colour, sideways speed, falling speed, glowing or not, how much. */
 const SCENES = [
-  { isle: null, z: '#33509f', m: '#e8899a', l: '#ffd49b', ms: .56, g: '#ffc98a', d: '#fff4d2', glow: 1, rays: .75, cloud: .85, aur: 0, stars: .25, c1: '#fff0de', c2: '#ffc0a6', c3: '#c98fb4',
-    sun: '#ffc890', si: 3.7, dir: [1, .75, .25], up: '#cfc8ff', down: '#a0567e', hi: 1.9, night: .12, clock: 370, az: 45, el: 31, orb: [.815, .30], tall: [.84, .30], dust: ['#ffc4d6', .020, .030, 0, 1], birds: 1, lamps: 0, ball: [.105, .40, 1.7] },
-  { isle: 'yeetly', z: '#3fa7b0', m: '#d6dc86', l: '#fff3bd', ms: .52, g: '#fff0a0', d: '#fffdea', glow: .85, rays: .7, cloud: .9, aur: 0, stars: 0, c1: '#ffffff', c2: '#f6f2c0', c3: '#b4d5b8',
-    sun: '#fff0c4', si: 3.5, dir: [.95, 1.1, .5], up: '#d8f4ff', down: '#7f9a6a', hi: 1.8, night: 0, clock: 510, az: 40, el: 30, orb: [.90, .19], dust: ['#fffbd0', .012, -.010, 0, .7], birds: 1, lamps: 0, ball: [.47, .20] },
-  { isle: 'street', z: '#1f74d4', m: '#6fc8f8', l: '#e4f7ff', ms: .60, g: '#ffffff', d: '#ffffff', glow: .6, rays: .35, cloud: 1, aur: 0, stars: 0, c1: '#ffffff', c2: '#e2f4ff', c3: '#a6d0f2',
-    sun: '#fff4dc', si: 3.5, dir: [.6, 1.5, .8], up: '#cfeaff', down: '#8fa6b8', hi: 1.9, night: 0, clock: 735, az: 45, el: 36, orb: [.92, .20], dust: ['#ffffff', .012, .006, 0, .4], birds: 1, lamps: 0, ball: [.46, .17] },
-  { isle: 'food', z: '#c23f58', m: '#ff9a52', l: '#ffe49c', ms: .50, g: '#ffdf86', d: '#fff8d6', glow: 1.1, rays: 1, cloud: .9, aur: 0, stars: 0, c1: '#fff2c8', c2: '#ffc27c', c3: '#ea8268',
-    sun: '#ffc06c', si: 3.9, dir: [.25, .85, 1], up: '#ffc9b0', down: '#8a4a5a', hi: 1.6, night: .3, clock: 1060, az: 48, el: 32, orb: [.12, .24], dust: ['#ffe08a', -.020, .018, 0, .9], birds: 1, lamps: 0, ball: [.50, .18] },
-  { isle: 'ride', z: '#27185a', m: '#a23069', l: '#ff8d5a', ms: .76, g: '#ff8a52', d: '#ffc684', glow: .95, rays: .6, cloud: .7, aur: 0, stars: .5, c1: '#ff9f88', c2: '#cd5470', c3: '#6b2b6b',
-    sun: '#ff956c', si: 2.7, dir: [-.2, .6, 1], up: '#b78ae0', down: '#4a1f58', hi: 1.6, night: .85, clock: 1150, az: 42, el: 33, orb: [.948, .735], tall: [.13, .17], dust: ['#ffb46a', .008, -.020, 1, .8], birds: 0, lamps: 0, ball: null },
-  { isle: 'servers', z: '#060c2e', m: '#1a2c78', l: '#5a55b4', ms: .60, g: '#6a86ea', d: '#eef2ff', glow: .55, rays: 0, cloud: .3, aur: 0, stars: 1, c1: '#8d9bea', c2: '#4b55a8', c3: '#272f72',
-    sun: '#a6bcff', si: 1.7, dir: [.5, 1, .6], up: '#7488e6', down: '#1c2458', hi: 1.4, night: 1, clock: 1350, az: 47, el: 30, orb: [.10, .22], dust: ['#9fe8ff', .006, -.012, 1, .8], birds: 0, lamps: .5, ball: null },
-  { isle: null, z: '#040822', m: '#0f1f5a', l: '#2c6394', ms: .60, g: '#4f86c8', d: '#f5f7ff', glow: .4, rays: 0, cloud: .12, aur: 1, stars: 1, c1: '#74b0cc', c2: '#3b6299', c3: '#1b2e66',
-    sun: '#9adfe6', si: 1.5, dir: [.7, 1.1, .4], up: '#7ba4ea', down: '#152048', hi: 1.35, night: 1, clock: 1435, az: 45, el: 31, orb: [.90, .19], dust: ['#a4ffdc', .005, -.014, 1, 1], birds: 0, lamps: 1, ball: null }
+  { isle: null, z: '#33509f', m: '#e8899a', l: '#ffd49b', ms: .56, g: '#ffc98a', d: '#fff0b4', e: '#ffa45c', glow: 1, rays: .75, cloud: .85, aur: 0, stars: .25, c1: '#fff0de', c2: '#ffc0a6', c3: '#c98fb4',
+    sun: '#ffc890', si: 3.7, dir: [1, .75, .25], up: '#cfc8ff', down: '#a0567e', hi: 1.9, night: .12, clock: 370, az: 45, el: 31, orb: [.60, .60], r: .34, tall: [.5, .6], rt: .40, dust: ['#ffc4d6', .020, .030, 0, 1], birds: 1, lamps: 0, ball: [.105, .40, 1.7] },
+  { isle: 'yeetly', z: '#3fa7b0', m: '#d6dc86', l: '#fff3bd', ms: .52, g: '#fff0a0', d: '#fffbe0', e: '#ffdf7c', glow: .85, rays: .7, cloud: .9, aur: 0, stars: 0, c1: '#ffffff', c2: '#f6f2c0', c3: '#b4d5b8',
+    sun: '#fff0c4', si: 3.5, dir: [.95, 1.1, .5], up: '#d8f4ff', down: '#7f9a6a', hi: 1.8, night: 0, clock: 510, az: 40, el: 30, orb: [.85, .25], r: .135, rt: .13, dust: ['#fffbd0', .012, -.010, 0, .7], birds: 1, lamps: 0, ball: [.47, .20] },
+  { isle: 'street', z: '#1f74d4', m: '#6fc8f8', l: '#e4f7ff', ms: .60, g: '#ffffff', d: '#ffffff', e: '#fff0b0', glow: .6, rays: .35, cloud: 1, aur: 0, stars: 0, c1: '#ffffff', c2: '#e2f4ff', c3: '#a6d0f2',
+    sun: '#fff4dc', si: 3.5, dir: [.6, 1.5, .8], up: '#cfeaff', down: '#8fa6b8', hi: 1.9, night: 0, clock: 735, az: 45, el: 36, orb: [.90, .19], r: .085, rt: .095, dust: ['#ffffff', .012, .006, 0, .4], birds: 1, lamps: 0, ball: [.46, .17] },
+  { isle: 'food', z: '#c23f58', m: '#ff9a52', l: '#ffe49c', ms: .50, g: '#ffdf86', d: '#fff0a0', e: '#ff7a3c', glow: 1.1, rays: 1, cloud: .9, aur: 0, stars: 0, c1: '#fff2c8', c2: '#ffc27c', c3: '#ea8268',
+    sun: '#ffc06c', si: 3.9, dir: [.25, .85, 1], up: '#ffc9b0', down: '#8a4a5a', hi: 1.6, night: .3, clock: 1060, az: 48, el: 32, orb: [.30, .37], r: .33, tall: [.5, .20], rt: .36, dust: ['#ffe08a', -.020, .018, 0, .9], birds: 1, lamps: 0, ball: [.50, .18] },
+  { isle: 'ride', z: '#27185a', m: '#a23069', l: '#ff8d5a', ms: .76, g: '#ff8a52', d: '#ffd978', e: '#ff4468', glow: .95, rays: .6, cloud: .7, aur: 0, stars: .5, c1: '#ff9f88', c2: '#cd5470', c3: '#6b2b6b',
+    sun: '#ff956c', si: 2.7, dir: [-.2, .6, 1], up: '#b78ae0', down: '#4a1f58', hi: 1.6, night: .85, clock: 1150, az: 42, el: 33, orb: [.555, .80], r: .27, tall: [.20, .34], rt: .26, dust: ['#ffb46a', .008, -.020, 1, .8], birds: 0, lamps: 0, ball: null },
+  { isle: 'servers', z: '#060c2e', m: '#1a2c78', l: '#5a55b4', ms: .60, g: '#6a86ea', d: '#eef2ff', e: '#b9c4ee', glow: .55, rays: 0, cloud: .3, aur: 0, stars: 1, c1: '#8d9bea', c2: '#4b55a8', c3: '#272f72',
+    sun: '#a6bcff', si: 1.7, dir: [.5, 1, .6], up: '#7488e6', down: '#1c2458', hi: 1.4, night: 1, clock: 1350, az: 47, el: 30, orb: [.10, .22], r: .085, rt: .10, dust: ['#9fe8ff', .006, -.012, 1, .8], birds: 0, lamps: .5, ball: null },
+  { isle: null, z: '#040822', m: '#0f1f5a', l: '#2c6394', ms: .60, g: '#4f86c8', d: '#f5f7ff', e: '#b9d2ee', glow: .4, rays: 0, cloud: .12, aur: 1, stars: 1, c1: '#74b0cc', c2: '#3b6299', c3: '#1b2e66',
+    sun: '#9adfe6', si: 1.5, dir: [.7, 1.1, .4], up: '#7ba4ea', down: '#152048', hi: 1.35, night: 1, clock: 1435, az: 45, el: 31, orb: [.90, .19], r: .09, rt: .10, dust: ['#a4ffdc', .005, -.014, 1, 1], birds: 0, lamps: 1, ball: null }
 ];
 
 /* Where each island floats: a = to the right on screen, b = towards you, y = up.
@@ -73,8 +73,8 @@ function makeWorld(canvas, still) {
 
   /* ---------- how a block looks: pixel grain, worn edges, shade near the ground, haze on the rock below ---------- */
   const V = () => new T.Vector3();
-  const U = { z: { value: V() }, m: { value: V() }, l: { value: V() }, g: { value: V() }, c1: { value: V() }, c2: { value: V() }, c3: { value: V() }, ms: { value: .5 }, R: { value: new T.Vector2(1, 1) }, clock: { value: 0 }, night: { value: 0 }, unit: { value: 20 }, at: { value: new T.Vector2() }, amt: { value: 0 } };
-  const HEAD = `uniform vec3 z, m, l, g, c1, c2, c3; uniform vec2 R; uniform vec2 at; uniform float ms, clock, night, unit, amt;
+  const U = { z: { value: V() }, m: { value: V() }, l: { value: V() }, g: { value: V() }, c1: { value: V() }, c2: { value: V() }, c3: { value: V() }, ms: { value: .5 }, R: { value: new T.Vector2(1, 1) }, clock: { value: 0 }, night: { value: 0 }, unit: { value: 20 }, at: { value: new T.Vector2() }, amt: { value: 0 }, rad: { value: 0 } };
+  const HEAD = `uniform vec3 z, m, l, g, c1, c2, c3; uniform vec2 R; uniform vec2 at; uniform float ms, clock, night, unit, amt, rad;
     vec3 skyAt(float y) { return y < ms ? mix(z, m, smoothstep(0., ms, y)) : mix(m, l, smoothstep(ms, 1., y)); }
     float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }`;
   const FACE = `
@@ -124,7 +124,7 @@ function makeWorld(canvas, still) {
         if (an.y < .5) diffuseColor.rgb *= vP.y > -.02 ? mix(.66, 1., smoothstep(-.1, 1.5, vP.y)) : mix(1., .80, smoothstep(-.5, -1.4, vP.y));
       `)).replace('#include <dithering_fragment>', `#include <dithering_fragment>
         gl_FragColor.rgb = mix(gl_FragColor.rgb, skyAt(1. - gl_FragCoord.y / R.y), smoothstep(-1.2, -8.5, vP.y) * .82);
-        float sd = length(gl_FragCoord.xy - at) / R.y; vec3 spill = g * (exp(-sd * 3.8) * .34 + exp(-sd * 1.6) * .07) * amt; gl_FragColor.rgb = 1. - (1. - gl_FragColor.rgb) * (1. - spill);`);
+        float sd = length(gl_FragCoord.xy - at) / R.y; vec3 spill = g * (exp(-sd * 3.8) * mix(.34, .15, smoothstep(.12, .3, rad)) + exp(-sd * 1.6) * .06) * amt; gl_FragColor.rgb = 1. - (1. - gl_FragColor.rgb) * (1. - spill);`);
     };
     mat.customProgramCacheKey = () => water ? 'water' : beast ? 'beast' : 'block';
     return mat;
@@ -586,7 +586,7 @@ function makeWorld(canvas, still) {
     const own = { map: { value: map }, rect: { value: new T.Vector4() }, uvr: { value: new T.Vector4(0, 0, 1, 1) }, view: { value: new T.Vector2() }, haze: { value: haze }, fade: { value: 0 }, show: { value: 1 } };
     const m = new T.Mesh(flatQuad, new T.ShaderMaterial({ ...OVER, uniforms: { ...U, ...own }, depthTest: false, depthWrite: false, transparent: order > 0,
       vertexShader: 'uniform vec4 rect, uvr; uniform vec2 view; varying vec2 vU; void main() { vec2 q = position.xy * .5 + .5; vU = mix(uvr.xy, uvr.zw, q); vec2 p = vec2(mix(rect.x, rect.z, q.x), mix(rect.w, rect.y, q.y)) / view; gl_Position = vec4(p.x * 2. - 1., 1. - p.y * 2., 0., 1.); }',
-      fragmentShader: HEAD + 'uniform sampler2D map; uniform float haze, fade, show; varying vec2 vU; void main() { vec4 t = texture2D(map, vU); if (t.a < .004) discard; float y = 1. - gl_FragCoord.y / R.y; vec3 c = c1 * t.r + c2 * t.g + c3 * t.b; float hz = clamp(haze + (1. - smoothstep(fade * .15, fade, vU.y)) * step(.001, fade), 0., 1.); gl_FragColor = vec4(mix(c, skyAt(y) * t.a, hz), t.a) * show; }' }));
+      fragmentShader: HEAD + 'uniform sampler2D map; uniform float haze, fade, show; varying vec2 vU; void main() { vec4 t = texture2D(map, vU); if (t.a < .004) discard; float y = 1. - gl_FragCoord.y / R.y; vec3 c = c1 * t.r + c2 * t.g + c3 * t.b; float hz = clamp(haze + (1. - smoothstep(fade * .15, fade, vU.y)) * step(.001, fade), 0., 1.); c = mix(c, skyAt(y) * t.a, hz); float sd = max(0., length(gl_FragCoord.xy - at) / R.y - rad * .7); vec3 lamp = g * (exp(-sd * 3.2) * .46 + exp(-sd * 1.3) * .08) * amt * (.15 * t.b + .55 * t.g + t.r); gl_FragColor = vec4(t.a - (t.a - c) * (1. - lamp), t.a) * show; }' }));
     m.frustumCulled = false; m.renderOrder = order; scene.add(m); return { m, u: own };
   }
   const clouds = Array.from({ length: phone ? 4 : 6 }, (_, i) => {
@@ -608,10 +608,25 @@ function makeWorld(canvas, still) {
     vertexShader: HEAD + 'attribute vec4 s; uniform vec4 text; uniform float dpr, lift, much; varying vec3 vC; void main() { vec2 p = vec2(s.x, s.y * .82 + lift); float w = p.x > text.x && p.x < text.y && p.y > text.z && p.y < text.w ? .16 : 1.; vC = mix(vec3(.72, .82, 1.), vec3(1., .9, .74), s.w) * (.3 + .7 * s.z) * (.7 + .3 * sin(clock * (1. + 2. * s.w) + s.z * 50.)) * w * much * (1. - smoothstep(.5, .82, s.y)); gl_Position = vec4(p.x * 2. - 1., 1. - p.y * 2., 0., 1.); gl_PointSize = floor(dpr * (s.z > .93 ? 4. : s.z > .6 ? 2.6 : 1.6)); }',
     fragmentShader: 'varying vec3 vC; void main() { gl_FragColor = vec4(vC, 0.); }' }));
   stars.frustumCulled = false; stars.renderOrder = -20; scene.add(stars);
-  const discU = { box: { value: new T.Vector3() }, col: { value: V() }, moon: { value: 0 }, dpr: screenU.dpr, view: { value: new T.Vector2() } };
+  const discU = { box: { value: new T.Vector3() }, col: { value: V() }, foot: { value: V() }, moon: { value: 0 }, cell: { value: 8 }, much: { value: 1 }, view: { value: new T.Vector2() } };
   const disc = new T.Mesh(flatQuad, new T.ShaderMaterial({ ...OVER, uniforms: { ...U, ...discU }, depthTest: false, depthWrite: false,
-    vertexShader: 'uniform vec3 box; uniform vec2 view; varying vec2 vQ; void main() { vQ = position.xy; vec2 p = (box.xy + vec2(position.x, -position.y) * box.z) / view; gl_Position = vec4(p.x * 2. - 1., 1. - p.y * 2., 0., 1.); }',
-    fragmentShader: HEAD + 'uniform vec3 col; uniform float moon; varying vec2 vQ; void main() { vec2 c = floor((vQ + 1.) * 4.); float rim = step(max(abs(c.x - 3.5), abs(c.y - 3.5)), 3.), pit = step(.70, hash(c * .31 + 2.7)) * rim; vec3 k = mix(col * (1. - (1. - rim) * vec3(.0, .035, .13)), col * (1. - pit * vec3(.20, .16, .09)) * (1. - (1. - rim) * .06), moon); gl_FragColor = vec4(k, 1.); }' }));
+    vertexShader: 'uniform vec3 box; uniform vec2 view; varying vec2 vQ; void main() { vQ = position.xy * 1.62; vec2 p = (box.xy + vec2(vQ.x, -vQ.y) * box.z) / view; gl_Position = vec4(p.x * 2. - 1., 1. - p.y * 2., 0., 1.); }',
+    /* drawn on a grid of cells: three rings of light on the face, two steps of corona around it. The moon has craters and a shaded side instead */
+    fragmentShader: HEAD + `uniform vec3 col, foot, box; uniform float moon, cell, much; varying vec2 vQ;
+      float pit(vec2 p, vec2 c, float r) { return step(length(p - c), r); }
+      void main() {
+        float n = max(5., floor(box.z / cell)); vec2 c = (floor(vQ * n) + .5) / n; float d = length(c);
+        if (d > 1.) {
+          if (moon > .5 || d > 1.6) discard;
+          float a = (d < 1.16 ? .34 : d < 1.36 ? .19 : .08) * (.92 + .08 * sin(clock * .9 + d * 9.)); gl_FragColor = vec4(1. - (1. - g) * .75, 1.) * a * much; return;
+        }
+        float low = clamp(.5 - c.y * .5, 0., 1.), step3 = floor(low * 9.) / 9.;
+        vec3 k = mix(col, foot, smoothstep(.12, .95, step3)); k = mix(k, vec3(1.), (d < .5 ? .30 : d < .76 ? .14 : 0.) * (1. - step3 * .85));
+        float holes = max(max(pit(c, vec2(-.34, .30), .26), pit(c, vec2(.38, -.12), .19)), max(pit(c, vec2(-.12, -.46), .16), max(pit(c, vec2(.22, .56), .12), pit(c, vec2(-.62, -.22), .11))));
+        float shade = step(.86, length(c - vec2(.30, .26)));
+        vec3 q = col * (1. - holes * vec3(.17, .14, .07)) * (1. - shade * vec3(.26, .22, .12));
+        gl_FragColor = vec4(mix(k, q, step(.5, moon)), 1.) * much;
+      }` }));
   disc.frustumCulled = false; disc.renderOrder = -15; scene.add(disc);
 
   /* ---------- Birds, balloons, sky lanterns ---------- */
@@ -645,7 +660,7 @@ function makeWorld(canvas, still) {
     k.box(.35, 1.0, 2.08, .16, .16, .1, '#5dffa4', 3).box(.35, 1.0, -2.08, .16, .16, .1, '#ff5a4a', 3).light(.35, 1.05, 2.1, 2, '#5dffa4', 1).light(.35, 1.05, -2.1, 2, '#ff5a4a', 1).light(1.7, .3, 0, 3, '#ffe6a8', 1);
     k.into(plane, true); q.box(0, -.85, 0, .06, 1.7, .16, '#f4efe4').box(0, -.1, 0, .14, .2, .2, '#2c3350').into(prop, false); prop.position.set(1.58, .33, 0); plane.add(prop); plane.rotation.order = 'YZX'; scene.add(plane);
   }
-  const CUTS = 16, clothPos = new T.Float32BufferAttribute(new Float32Array((CUTS + 1) * 6), 3), ropePos = new T.Float32BufferAttribute(new Float32Array(9), 3), signage = document.createElement('canvas'), pen = signage.getContext('2d'), cloth = new T.CanvasTexture(signage);
+  const CUTS = 16, clothPos = new T.Float32BufferAttribute(new Float32Array((CUTS + 1) * 6), 3), ropePos = new T.Float32BufferAttribute(new Float32Array(9), 3), signage = document.createElement('canvas'), pen = signage.getContext('2d', { willReadFrequently: true }), cloth = new T.CanvasTexture(signage);
   cloth.colorSpace = T.SRGBColorSpace; cloth.anisotropy = 4;
   const clothMat = [T.FrontSide, T.BackSide].map(side => new T.MeshBasicMaterial({ map: cloth, side }));
   const banner = clothMat.map((m, n) => {
@@ -655,17 +670,18 @@ function makeWorld(canvas, still) {
     const q = new T.Mesh(geo, m); q.frustumCulled = false; scene.add(q); return q;
   });
   const rope = new T.Line(new T.BufferGeometry().setAttribute('position', ropePos), new T.LineBasicMaterial({ color: '#5b3a29' })); rope.frustumCulled = false; scene.add(rope);
-  let says = '', long = 6;
+  let says = '', long = 6, again = 0;
   function letter(text) {
     says = text; const font = "850 62px Anybody, 'Arial Black', sans-serif"; pen.font = font;
     signage.width = Math.ceil(pen.measureText(text).width) + 72; signage.height = 104; long = signage.width / 104 * 1.45;
     pen.fillStyle = '#fff6e6'; pen.fillRect(0, 0, signage.width, 104); pen.fillStyle = '#e8402f'; pen.fillRect(0, 0, signage.width, 10); pen.fillRect(0, 94, signage.width, 10);
-    pen.fillStyle = '#3a0f2b'; pen.font = font; pen.textAlign = 'center'; pen.textBaseline = 'middle'; pen.fillText(text, signage.width / 2, 55); cloth.dispose(); cloth.needsUpdate = true;
+    pen.fillStyle = '#3a0f2b'; pen.font = font; pen.textAlign = 'center'; pen.textBaseline = 'middle'; pen.fillText(text, signage.width / 2, 55); cloth.dispose(); cloth.needsUpdate = true; again = 40;
   }
+  /* once in a while the first upload of the lettering gets lost, so it is sent a second time */
   let lap = 2.2, trail = 0, on = o => o.set(0, 0, 0); const P0 = new T.Vector3(), P1 = new T.Vector3();
   function flyPlane(u, a, b, f, az, t, dt) {
     const p = PLANE[a], q = PLANE[b], r = lerp(p[0], q[0], f), y = lerp(p[1], q[1], f) * (tallView ? .35 : 1), size = lerp(p[2], q[2], f), near = lerp(p[3], q[3], f), text = PLANE[Math.round(u)][4];
-    if (text !== says) letter(text);
+    if (text !== says) letter(text); else if (again && !--again) cloth.needsUpdate = true;
     if (!still) lap += dt * 6.2 / r + (u - cur) * 2.6;
     /* a point on the circle, some way behind the plane */
     on = (o, behind) => { const g = lap - behind / r; return o.set(F.x + Math.cos(g) * r, F.y + y + Math.sin(g * 2) * r * .045 + Math.sin(t * .9 - behind * .1) * .12, F.z - Math.sin(g) * r).addScaledVector(back, near); };
@@ -869,6 +885,43 @@ function makeWorld(canvas, still) {
     isles[i].g.add(m); laid.push(m);
   }
 
+  /* ---------- Glow: the bright parts of the finished picture, blurred at three sizes and laid back on top ---------- */
+  const bloom = (() => {
+    const type = gl.extensions.has('EXT_color_buffer_float') || gl.extensions.has('EXT_color_buffer_half_float') ? T.HalfFloatType : T.UnsignedByteType;
+    const VS = 'varying vec2 vU; void main() { vU = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }', plate = new T.Mesh(flatQuad), room = new T.Scene().add(plate), eye = new T.Camera(); plate.frustumCulled = false;
+    const mat = (uniforms, fragmentShader, more) => new T.ShaderMaterial({ uniforms, vertexShader: VS, fragmentShader: 'varying vec2 vU; ' + fragmentShader, depthTest: false, depthWrite: false, ...more }), tex = () => ({ value: null });
+    const pickM = mat({ map: tex(), px: { value: new T.Vector2() }, cut: { value: .8 } }, 'uniform sampler2D map; uniform vec2 px; uniform float cut; vec3 q(vec2 o) { vec3 c = texture2D(map, vU + o * px).rgb; float v = max(c.r, max(c.g, c.b)); return c * smoothstep(cut, 1.02, v) * (.22 + .78 * smoothstep(.08, .42, v - min(c.r, min(c.g, c.b)))); } void main() { gl_FragColor = vec4((q(vec2(-1., -1.)) + q(vec2(1., -1.)) + q(vec2(-1., 1.)) + q(vec2(1., 1.))) * .25, 1.); }');
+    const blurM = mat({ map: tex(), px: { value: new T.Vector2() } }, 'uniform sampler2D map; uniform vec2 px; void main() { vec3 c = texture2D(map, vU).rgb * .227; c += (texture2D(map, vU + px * 1.385).rgb + texture2D(map, vU - px * 1.385).rgb) * .316; c += (texture2D(map, vU + px * 3.231).rgb + texture2D(map, vU - px * 3.231).rgb) * .0703; gl_FragColor = vec4(c, 1.); }');
+    const addM = mat({ a: tex(), b: tex(), c: tex(), much: { value: 0 } }, 'uniform sampler2D a, b, c; uniform float much; void main() { vec3 k = (texture2D(a, vU).rgb * .34 + texture2D(b, vU).rgb * .36 + texture2D(c, vU).rgb * .42) * much; float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.98, 78.23))) * 43758.54) - .5; gl_FragColor = vec4(max(k + n / 255. * step(.004, k.g + k.r + k.b), 0.), 0.); }', { ...ADD, blendSrc: T.OneMinusDstColorFactor, transparent: true });
+    let shot = null, pairs = [], w = 0, h = 0;
+    const pass = (m, to) => { plate.material = m; gl.setRenderTarget(to); gl.render(room, eye); };
+    return {
+      on: true,
+      size() {
+        const s = gl.getDrawingBufferSize(new T.Vector2()); if (s.x === w && s.y === h) return; w = s.x; h = s.y;
+        if (shot) { shot.dispose(); pairs.flat().forEach(r => r.dispose()); }
+        shot = new T.FramebufferTexture(w, h); shot.minFilter = shot.magFilter = T.LinearFilter; shot.generateMipmaps = false;
+        pairs = [4, 10, 26].map(d => [0, 1].map(() => new T.WebGLRenderTarget(Math.max(2, Math.round(w / d)), Math.max(2, Math.round(h / d)), { type, depthBuffer: false })));
+      },
+      draw(much, cut) {
+        if (!this.on || much < .01) return;
+        this.size(); gl.copyFramebufferToTexture(new T.Vector2(), shot);
+        let from = shot, fw = w, fh = h;
+        pairs.forEach(([p, q], i) => {
+          if (!i) { pickM.uniforms.map.value = from; pickM.uniforms.px.value.set(1 / fw, 1 / fh); pickM.uniforms.cut.value = cut; pass(pickM, p); }
+          else { blurM.uniforms.map.value = from; blurM.uniforms.px.value.set(.6 / p.width, .6 / p.height); pass(blurM, p); }
+          for (let n = 0; n < (i ? 2 : 1); n++) {
+            blurM.uniforms.map.value = p.texture; blurM.uniforms.px.value.set(1 / p.width, 0); pass(blurM, q);
+            blurM.uniforms.map.value = q.texture; blurM.uniforms.px.value.set(0, 1 / p.height); pass(blurM, p);
+          }
+          from = p.texture; fw = p.width; fh = p.height;
+        });
+        'abc'.split('').forEach((k, i) => { addM.uniforms[k].value = pairs[i][0].texture; }); addM.uniforms.much.value = much;
+        gl.autoClear = false; pass(addM, null); gl.autoClear = true;
+      }
+    };
+  })();
+
   /* ---------- Light and camera ---------- */
   const sun = new T.DirectionalLight('#fff', 3), sky = new T.HemisphereLight('#fff', '#888', 2), cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 400);
   sun.castShadow = true; sun.shadow.autoUpdate = false; sun.shadow.mapSize.setScalar(phone ? 1024 : 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .035;
@@ -876,7 +929,7 @@ function makeWorld(canvas, still) {
 
   const cols = SCENES.map(s => ({ sun: new T.Color(s.sun), up: new T.Color(s.up), down: new T.Color(s.down) }));
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const css = SCENES.map(s => Object.fromEntries(['z', 'm', 'l', 'g', 'd', 'c1', 'c2', 'c3'].map(k => [k, rgb(s[k])]).concat([['dust', rgb(s.dust[0])]])));
+  const css = SCENES.map(s => Object.fromEntries(['z', 'm', 'l', 'g', 'd', 'e', 'c1', 'c2', 'c3'].map(k => [k, rgb(s[k])]).concat([['dust', rgb(s.dust[0])]])));
   /* party colours, which keep turning */
   const NEON = { z: [0, .8, .09], m: [.13, .82, .27], l: [.30, .85, .50], g: [.48, .95, .68], c1: [.28, .8, .66], c2: [.22, .7, .40], c3: [.14, .7, .23] };
   const neon = (key, c, t, k) => { const [h, sat, l] = NEON[key], q = tmpC.setHSL((t * .055 + h + .62) % 1, sat, l, T.SRGBColorSpace).getHex(); c.forEach((v, i) => { c[i] = Math.round(lerp(v, q >> 16 - i * 8 & 255, k)); }); };
@@ -904,7 +957,7 @@ function makeWorld(canvas, still) {
       const from = el.querySelector('.acts').offsetTop + el.querySelector('.acts').offsetHeight, room = Hh - from - 62;
       dawn = room / W < 1.05 ? 'near' : 'tall';
       const [up, down, wide] = dawn === 'near' ? [23.5, 23, 60] : [25, 31, 35], k = Math.max(3, Math.min(W / wide, room / (up + down)));
-      s.tall = [.80, (from + 6) / Hh];
+      s.tall = [.5, (from + 40 + room * .40) / Hh];
       return { k, x: .49, y: (from + 46 + up * k + Math.max(0, room - (up + down) * k) / 2) / Hh, at, spread: 0, free: [0, 1, from / Hh + .06, .9], text: [-1, 2, .33, from / Hh] };
     }
     const slot = tallView ? parseFloat(getComputedStyle(el.querySelector('.copy')).paddingTop) : 0, room = slot - NAV - 14, mid = (NAV + room / 2 + 4) / Hh;
@@ -1064,12 +1117,16 @@ function makeWorld(canvas, still) {
     /* shadows are redrawn every frame in flight. At rest every other frame will do, or every eighth when all islands are in view and small */
     tick++;
     if (u !== cur || cine && tick % 2 || tick % (a.spread || b.spread ? 2 : 8) === 0) sun.shadow.needsUpdate = true;
-    const orb = [0, 1].map(q => lerp((tallView && A.tall || A.orb)[q], (tallView && B.tall || B.orb)[q], f) * (q ? Hh : W)); orb[1] += lift * Hh; orb.push(tallView ? clamp(W * .07, 24, 50) : clamp(W * .038, 38, 68));
-    const dcol = hue('d'); U.at.value.set(orb[0] * ratio, (Hh - orb[1]) * ratio); U.amt.value = n('glow');
-    discU.box.value.set(...orb); discU.view.value.set(W, Hh); discU.col.value.set(dcol[0] / 255, dcol[1] / 255, dcol[2] / 255); discU.moon.value = clamp(u - 4); disc.visible = jam < .5; screenU.dpr.value = ratio;
+    /* the sun moves with the day. Between the last sunset and the night it goes down behind the clouds, and the moon comes up on the other side */
+    const oa = tallView && A.tall || A.orb, ob = tallView && B.tall || B.orb, big = s => tallView ? s.rt * W : s.r * Math.min(Hh, W * .6), ra = big(A), rb = big(B), swap = A.isle === 'ride' && j !== i, late = swap && f > .5;
+    const orb = swap ? [(late ? ob : oa)[0] * W, late ? lerp(ob[1] + 1.1, ob[1], glide((f - .5) * 2)) * Hh : lerp(oa[1], oa[1] + .75, (f * 2) ** 2) * Hh, late ? rb : ra] : [lerp(oa[0], ob[0], f) * W, lerp(oa[1], ob[1], f) * Hh, lerp(ra, rb, f)];
+    orb[1] += lift * Hh;
+    const dcol = swap ? (late ? Q : P).d : hue('d'), fcol = swap ? (late ? Q : P).e : hue('e'); U.at.value.set(orb[0] * ratio, (Hh - orb[1]) * ratio); U.amt.value = n('glow') * (1 - jam); U.rad.value = orb[2] / Hh;
+    discU.box.value.set(...orb); discU.view.value.set(W, Hh); discU.col.value.set(dcol[0] / 255, dcol[1] / 255, dcol[2] / 255); discU.foot.value.set(fcol[0] / 255, fcol[1] / 255, fcol[2] / 255); discU.moon.value = swap ? +late : u > 4.5 ? 1 : 0; discU.cell.value = tallView ? 5 : clamp(W / 190, 6, 10); discU.much.value = 1 - jam; disc.visible = jam < .99; screenU.dpr.value = ratio;
     screenU.much.value = Math.max(n('stars'), jam); screenU.lift.value = lift; screenU.text.value.set(...text); stars.visible = screenU.much.value > .02;
     
     gl.render(scene, cam);
+    bloom.draw(Math.max(lerp(.20, .85, night), jam), lerp(.88, .60, night));
     view = { ...sky3, u, tick, since, stage, jam, fresh: !still && age < 2.4, bow: lerp(RAINBOW[i], RAINBOW[j], f) * (1 - jam), text, night, orb, clock: Math.round(n('clock')), ms: U.ms.value, glow: n('glow'), rays: n('rays'), cloud: n('cloud'), aur: lerp(n('aur'), .8, jam), stars: Math.max(n('stars'), jam) };
     cur = u;
     return view;
@@ -1126,6 +1183,6 @@ function makeWorld(canvas, still) {
     lean(v) { px = v; },
     tall: () => tallView,
     /* one step towards a cheaper picture; false when there is nothing left to give up */
-    lighter() { const least = devicePixelRatio > 1.2 ? 1 : .8; if (ratio <= least) return false; ratio = Math.max(least, ratio * .87); if (sun.shadow.mapSize.x > 1024) { sun.shadow.mapSize.setScalar(1024); sun.shadow.map?.dispose(); sun.shadow.map = null; } size(); return true; }
+    lighter() { if (bloom.on && phone) { bloom.on = false; return true; } const least = devicePixelRatio > 1.2 ? 1 : .8; if (ratio <= least) { if (!bloom.on) return false; bloom.on = false; return true; } ratio = Math.max(least, ratio * .87); if (sun.shadow.mapSize.x > 1024) { sun.shadow.mapSize.setScalar(1024); sun.shadow.map?.dispose(); sun.shadow.map = null; } size(); return true; }
   };
 }

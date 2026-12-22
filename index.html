@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Supratik Shukla</title>
+<script>
+/* every visit starts at the top: after a refresh, on coming back, and from an address that ends in #something */
+history.scrollRestoration = 'manual';
+if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+addEventListener('pageshow', e => { if (e.persisted) scrollTo({ top: 0, behavior: 'instant' }); });
+</script>
 <meta name="claude:search" content="Portfolio website of a full-stack developer, drawn as a 3D voxel archipelago of floating islands. Scrolling flies the camera from island to island while the day passes from dawn to midnight. Shows a chat app, a street of 30 websites as shopfronts, two private apps, Minecraft networks and contact details. Also: personal site, developer resume, isometric block world.">
 <meta name="description" content="Full-stack developer. A chat app, 30 websites, a food delivery app, a cab booking app and 22 Minecraft networks, shown as a floating world you can fly through.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#33509f">
 <meta property="og:title" content="Supratik Shukla, full-stack developer">
 <meta property="og:description" content="Fly through the apps and websites I've built.">
-<link rel="canonical" href="https://supratik.work.gd/">
-<meta property="og:url" content="https://supratik.work.gd/">
-<meta property="og:image" content="https://supratik.work.gd/preview.jpg">
+<link rel="canonical" href="https://customvibecoder.github.io/">
+<meta property="og:url" content="https://customvibecoder.github.io/">
+<meta property="og:image" content="https://customvibecoder.github.io/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -79,6 +85,7 @@
   </section>
 
   <section id="shops" aria-labelledby="shops-h">
+    <div class="air" aria-hidden="true"></div>
     <div class="wrap">
       <h2 id="shops-h">Look in every window</h2>
       <div id="kinds" role="group" aria-label="Filter websites by type"></div>
