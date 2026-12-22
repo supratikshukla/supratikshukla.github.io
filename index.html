@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Supratik Shukla</title>
+<meta name="claude:search" content="Portfolio website of a full-stack developer, drawn as a 3D voxel archipelago of floating islands. Scrolling flies the camera from island to island while the day passes from dawn to midnight. Shows a chat app, a street of 30 websites as shopfronts, two private apps, Minecraft networks and contact details. Also: personal site, developer resume, isometric block world.">
+<meta name="description" content="Full-stack developer. A chat app, 30 websites, a food delivery app, a cab booking app and 22 Minecraft networks, shown as a floating world you can fly through.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#33509f">
+<meta property="og:title" content="Supratik Shukla, full-stack developer">
+<meta property="og:description" content="Fly through the apps and websites I've built.">
+<link rel="canonical" href="https://supratik.work.gd/">
+<meta property="og:url" content="https://supratik.work.gd/">
+<meta property="og:image" content="https://supratik.work.gd/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237cc35a' d='M16 3l13 7-13 7L3 10z'/%3E%3Cpath fill='%238a5a3c' d='M3 10l13 7v13L3 22z'/%3E%3Cpath fill='%236b4229' d='M29 10l-13 7v13l13-8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#yeetly">Skip to projects</a>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header id="bar">
+  <a class="home" href="#top">Supratik Shukla</a>
+  <nav aria-label="Sections">
+    <a href="#yeetly">Yeetly</a>
+    <a href="#websites">Websites</a>
+    <a href="#apps">Apps</a>
+    <a href="#servers">Servers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="play" type="button" aria-label="Play short film" hidden><i data-px="clap"></i><b>Short film</b></button>
+</header>
+
+<main>
+  <section id="top" class="stop hero">
+    <h1>Supratik <span>Shukla</span></h1>
+    <div class="copy">
+      <p>I'm a full-stack developer. Every island here is something I've built or helped run.</p>
+      <p class="acts"><a class="btn" href="#yeetly">Start the tour</a><a class="txt" href="#contact">Contact me</a></p>
+    </div>
+  </section>
+
+  <section id="yeetly" class="stop">
+    <div class="copy">
+      <h2>Yeetly</h2>
+      <p>A social app for the people you like most. There are no passwords: you sign in with a code sent to your email, and link a second device by scanning a QR code.</p>
+      <ul class="slots">
+        <li><i data-px="chat"></i>Chats</li>
+        <li><i data-px="stack"></i>Servers</li>
+        <li><i data-px="story"></i>Stories</li>
+        <li><i data-px="camera"></i>Snaps</li>
+        <li><i data-px="mic"></i>Voice</li>
+        <li><i data-px="face"></i>Yeetmojis</li>
+      </ul>
+      <p>It's built with Expo and React Native, and runs in the browser and on phones.</p>
+      <p class="acts"><a class="btn" href="https://yeetly-web.onrender.com/" target="_blank" rel="noopener">Open Yeetly</a></p>
+    </div>
+  </section>
+
+  <section id="websites" class="stop">
+    <div class="copy">
+      <h2>30 websites on one street</h2>
+      <p>Every shop on this island is a site I designed and built, from a coffee roaster to a rocket company.</p>
+      <p class="mouse">Point at a shop to look in the window. Click to go inside.</p>
+      <p class="touch">Tap a shop to look in the window.</p>
+      <ul class="slots" id="aisles"></ul>
+      <p class="acts"><a class="btn" href="#shops">Browse all 30</a></p>
+    </div>
+  </section>
+
+  <section id="shops" aria-labelledby="shops-h">
+    <div class="wrap">
+      <h2 id="shops-h">Look in every window</h2>
+      <div id="kinds" role="group" aria-label="Filter websites by type"></div>
+      <ul id="row"></ul>
+      <noscript><p><a href="https://supratik-work.netlify.app/">See all 30 websites</a></p></noscript>
+    </div>
+  </section>
+
+  <section id="apps" class="stop right">
+    <div class="copy">
+      <h2>A food delivery app</h2>
+      <p>It takes an order from the kitchen to the front door, like the scooter doing laps of this island.</p>
+      <ul class="slots trip">
+        <li><i data-px="pot"></i>Kitchen</li>
+        <li><i data-px="scooter"></i>Scooter</li>
+        <li><i data-px="house"></i>Front door</li>
+      </ul>
+      <p>I can't show the screens or the code for security reasons, so the shutters stay down.</p>
+    </div>
+  </section>
+
+  <section id="rides" class="stop">
+    <div class="copy">
+      <h2>A cab booking app</h2>
+      <p>It works like Ola and Uber: ask for a ride, get a driver, reach the other side of town.</p>
+      <ul class="slots trip">
+        <li><i data-px="hand"></i>Ask</li>
+        <li><i data-px="car"></i>Ride</li>
+        <li><i data-px="pin"></i>Arrive</li>
+      </ul>
+      <p>This one is private for the same reason. Ask me about either app and I'll tell you what I can.</p>
+      <p class="acts"><a class="btn" href="#contact">Ask about the apps</a></p>
+    </div>
+  </section>
+
+  <section id="servers" class="stop right">
+    <div class="copy">
+      <h2>22 Minecraft networks</h2>
+      <p>I've owned, managed, developed and moderated game servers. A taller tower means a bigger role, and the four with gold on top were mine.</p>
+      <dl id="roles"></dl>
+    </div>
+  </section>
+
+  <section id="contact" class="stop">
+    <div class="copy">
+      <h2>Have something to build?</h2>
+      <p>Send me a message on Discord or give me a call.</p>
+      <ul class="reach">
+        <li><i data-px="chat"></i><span>Discord</span><b id="disc">its_over_ig</b><button id="copy" class="btn" type="button">Copy username</button></li>
+        <li><i data-px="phone"></i><span>Phone</span><a href="tel:+919794504444"><b>+91 97945 04444</b></a></li>
+      </ul>
+      <p class="links"><a href="https://yeetly-web.onrender.com/" target="_blank" rel="noopener">Yeetly</a><a href="https://supratik-work.netlify.app/" target="_blank" rel="noopener">All websites</a><a href="https://supraresume.carrd.co/" target="_blank" rel="noopener">Résumé</a></p>
+      <p class="toy">Before you go, <span class="mouse">click</span><span class="touch">tap</span> any island to leave a block on it, or the sky to set off a firework. <button id="clear" class="txt" type="button" hidden>Clear my blocks</button></p>
+    </div>
+  </section>
+</main>
+
+<div id="tags" aria-hidden="true"></div>
+<a id="tip" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img alt="" width="640" height="400" hidden><b></b><span></span></a>
+<div id="clock" aria-hidden="true">6:10 am</div>
+<button id="fun" type="button" hidden><i></i><b>Don't press</b></button>
+<div id="film" role="dialog" aria-modal="true" aria-label="Short film: Block by block" hidden>
+  <div id="card"></div>
+  <p id="line" role="status"></p>
+  <div class="film-acts"><button id="mute" type="button" aria-pressed="false">Sound off</button><button id="skip" type="button">Skip</button></div>
+  <div id="reel"></div>
+</div>
+<div id="said" class="sr" role="status"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="projects.js"></script>
+<script src="pictures.js"></script>
+<script src="sky.js"></script>
+<script src="music.js"></script>
+<script src="world.js"></script>
+<script src="movie.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
