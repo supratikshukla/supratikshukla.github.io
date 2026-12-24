@@ -15,6 +15,8 @@ const SCENES = [
     sun: '#ffc06c', si: 3.9, dir: [.25, .85, 1], up: '#ffc9b0', down: '#8a4a5a', hi: 1.6, night: .3, clock: 1060, az: 48, el: 32, orb: [.30, .37], r: .33, tall: [.5, .20], rt: .36, dust: ['#ffe08a', -.020, .018, 0, .9], birds: 1, lamps: 0, ball: [.50, .18] },
   { isle: 'ride', z: '#27185a', m: '#a23069', l: '#ff8d5a', ms: .76, g: '#ff8a52', d: '#ffd978', e: '#ff4468', glow: .95, rays: .6, cloud: .7, aur: 0, stars: .5, c1: '#ff9f88', c2: '#cd5470', c3: '#6b2b6b',
     sun: '#ff956c', si: 2.7, dir: [-.2, .6, 1], up: '#b78ae0', down: '#4a1f58', hi: 1.6, night: .85, clock: 1150, az: 42, el: 33, orb: [.555, .80], r: .27, tall: [.20, .34], rt: .26, dust: ['#ffb46a', .008, -.020, 1, .8], birds: 0, lamps: 0, ball: null },
+  { isle: 'everdusk', z: '#2a1650', m: '#b23a5e', l: '#ff9440', ms: .80, g: '#ff9a45', d: '#ffe08a', e: '#ff5a3c', glow: 1, rays: .5, cloud: .55, aur: 0, stars: .6, c1: '#ffb08a', c2: '#c4527a', c3: '#5a2f78',
+    sun: '#ffa676', si: 2.4, dir: [.1, .7, 1], up: '#a99af0', down: '#43235e', hi: 1.75, night: .95, clock: 1220, az: 45, el: 29, orb: [.36, .74], r: .20, tall: [.80, .36], rt: .20, dust: ['#ffffff', .006, .032, 0, 1], birds: 0, lamps: 0, ball: null },
   { isle: 'servers', z: '#060c2e', m: '#1a2c78', l: '#5a55b4', ms: .60, g: '#6a86ea', d: '#eef2ff', e: '#b9c4ee', glow: .55, rays: 0, cloud: .3, aur: 0, stars: 1, c1: '#8d9bea', c2: '#4b55a8', c3: '#272f72',
     sun: '#a6bcff', si: 1.7, dir: [.5, 1, .6], up: '#7488e6', down: '#1c2458', hi: 1.4, night: 1, clock: 1350, az: 47, el: 30, orb: [.10, .22], r: .085, rt: .10, dust: ['#9fe8ff', .006, -.012, 1, .8], birds: 0, lamps: .5, ball: null },
   { isle: null, z: '#040822', m: '#0f1f5a', l: '#2c6394', ms: .60, g: '#4f86c8', d: '#f5f7ff', e: '#b9d2ee', glow: .4, rays: 0, cloud: .12, aur: 1, stars: 1, c1: '#74b0cc', c2: '#3b6299', c3: '#1b2e66',
@@ -24,23 +26,23 @@ const SCENES = [
 /* Where each island floats: a = to the right on screen, b = towards you, y = up.
    wide is for landscape screens, near and tall for the first screen on short and long phones. */
 const LAYOUT = {
-  wide: { yeetly: [-24, 0, 1], street: [3, 8, -2], food: [26, 0, 1], ride: [14, -19.5, 0], servers: [-9.5, -19, 1] },
-  near: { yeetly: [-18.5, 8, -1.5], street: [0, 0, 1], food: [17.6, 16, -3], ride: [15.5, -11.5, 1.5], servers: [-10.6, -25, -1.5] },
-  tall: { yeetly: [-8, 27, 1], street: [0, 1, 0], food: [9, 31, -4], ride: [9, -30, 0], servers: [-9, -27, 1] }
+  wide: { yeetly: [-24, 0, 1], street: [3, 8, -2], food: [27, -5, 1], ride: [13.5, -21, 0], everdusk: [28, 23, -1], servers: [-9.5, -19, 1] },
+  near: { yeetly: [-18.5, 8, -1.5], street: [0, 0, 1], food: [17.6, 16, -3], ride: [15.5, -11.5, 1.5], everdusk: [-7, 33, -4], servers: [-10.6, -25, -1.5] },
+  tall: { yeetly: [-8, 27, 1], street: [0, 1, 0], food: [9, 31, -4], ride: [9, -30, 0], everdusk: [-7, 57, 0], servers: [-9, -27, 1] }
 };
 /* The little plane circles whatever is on screen: circle size, height, plane size, how far in front of the islands, and what its banner says.
    One entry per stop, in page order. */
 const PLANE = [
   [27, 3, 1.35, 60, 'Scroll to fly'], [9.6, 4.4, .72, 0, 'Say hi'], [14.6, 5.6, 1.05, 0, '30 shops open'], [11.8, 6, .85, 0, 'Order up'],
-  [12, 5.6, .85, 0, 'Taxi!'], [13, 3.4, .85, 0, 'Server online'], [22, 5, 1.9, 60, "Let's build"]
+  [12, 5.6, .85, 0, 'Taxi!'], [12, 5.8, .85, 0, 'One more game?'], [13, 3.4, .85, 0, 'Server online'], [22, 5, 1.9, 60, "Let's build"]
 ];
 /* How strong the rainbow is at each stop, and the ringed planet: place on screen (share of width and height), radius (share of height), strength. */
-const RAINBOW = [0, .55, 1, .2, 0, 0, 0];
-const PLANET = [[.3, .9, .2, 0], [.3, .9, .2, 0], [.3, .9, .2, 0], [.3, .9, .2, 0], [.86, .30, .10, 0], [.33, .37, .25, 1], [.60, .27, .19, .85]];
+const RAINBOW = [0, .55, 1, .2, 0, 0, 0, 0];
+const PLANET = [[.3, .9, .2, 0], [.3, .9, .2, 0], [.3, .9, .2, 0], [.3, .9, .2, 0], [.86, .30, .10, 0], [.60, .34, .16, 0], [.33, .37, .25, 1], [.60, .27, .19, .85]];
 /* The red button. Seconds: the fuse, blocks hanging in the air, and when the party ends. */
 const FUSE = .85, HANG = 1.7, OVER_AT = 27, BEAT = 128 / 60;
 /* Half-size of each island on screen, used to frame it. */
-const EXTENT = { yeetly: [8.8, 9, .3], street: [15.5, 12, -1.2], food: [11.5, 10, -2.2], ride: [11.5, 10.8, 0], servers: [12.5, 10.5, .4] };
+const EXTENT = { yeetly: [8.8, 9, .3], street: [15.5, 12, -1.2], food: [11.5, 10, -2.2], ride: [11.5, 10.8, 0], everdusk: [10.4, 11.2, 1.9], servers: [12.5, 10.5, .4] };
 
 function makeWorld(canvas, still) {
   const T = window.THREE;
@@ -556,6 +558,40 @@ function makeWorld(canvas, still) {
   });
   zone1.forEach(a => zone('servers', ...a));
 
+  /* ---------- Everdusk: a snowy evening under its logo, with the launcher open. a is to the right on screen, b is towards you ---------- */
+  isle('everdusk', 'Everdusk', 'Minecraft client', 13, (k, g) => {
+    const put = (a, b, f) => { const [x, z] = flat(a, b); f(x, z); }, stand = (q, a, b, y) => { const o = facing(); q.into(o, true); put(a, b, (x, z) => o.position.set(x, y, z)); g.add(o); return o; };
+    slab(k, 6, 6, 2.8, 5, 'snow', (x, z) => { const a = (x - z) * H, b = (x + z) * H; return Math.abs(a + 1.2) < .8 && b > 1.5 ? '#d9c7b4' : 0; });
+    /* the logo: a floating E with grass on its ledges, two lanterns and a pink tree */
+    const E = new Kit(), s = .5, ROWS = ['ggggggggg', 'ooooooooo', 'ooooooooo', 'ppp......', 'ppp......', 'pppggggg.', 'mmmmmmmm.', 'mmm......', 'mmm......', 'vvvgggggg', 'vvvvvvvvv', 'vvvvvvvvv', '.vvvvvvv.', '..vv.vv..', '...v.v...'];
+    pixels(E, ROWS, { g: '#35c08a', o: '#ff9445', p: '#ff5f9a', m: '#d948b4', v: '#7a38d8' }, s, 1.5);
+    [[-2, 13], [0, 13], [1, 13], [3, 13], [1, 8], [3, 8], [0, 4], [2, 4]].forEach(([i, j]) => E.box(i * s, j * s + .2, .74, s * .9, .34, .1, '#35c08a'));
+    [[3, 10], [3, 6]].forEach(([i, j]) => E.box(i * s, j * s, .2, .55, .55, .55, '#ffe04a', 3).light(i * s, j * s + .3, .7, 5, '#ffc23a', 0));
+    E.box(2 * s, 15 * s, 0, .2, .7, .2, '#8a4a5a').box(2 * s, 15 * s + .6, 0, 1.3, .5, .9, '#ff8fb8').box(2 * s, 15 * s + 1.1, 0, .7, .35, .6, '#ffb0cc');
+    const logo = stand(E, .9, -3.2, 3.6); ticks.push(t => { logo.position.y = 3.6 + Math.sin(t * .9) * .18; });
+    /* the launcher */
+    const L = new Kit(); L.box(0, .35, 0, 6.3, 3.66, .3, '#1c1230').box(-2, 0, 0, .3, .4, .5, '#5b3a29').box(2, 0, 0, .3, .4, .5, '#5b3a29').light(0, 2, .9, 9, '#ff9a5a', 1);
+    const screen = stand(L, 2.9, 2.2, 0), glass = new T.Mesh(new T.PlaneGeometry(6, 3.375), new T.MeshBasicMaterial({ color: '#b2445e' })); glass.position.set(0, 2.18, .17); screen.add(glass);
+    picture(typeof EVERDUSK === 'string' ? EVERDUSK : '', t => { glass.material = new T.MeshBasicMaterial({ map: t }); });
+    /* the tree, its baubles and what is under it */
+    put(-3.9, .6, (x, z) => {
+      k.box(x, 0, z, .5, .8, .5, '#5b3a29');
+      [[3.2, .7, 1.1], [2.4, 1.8, 1.1], [1.6, 2.9, 1], [.8, 3.9, .8]].forEach(([w, y, h], n) => {
+        k.box(x, y, z, w, h, w, '#2c6b4c', 0, .04).box(x, y + h - .02, z, w * .92, .14, w * .92, '#f4f8ff');
+        for (let i = 0; i < 7 - n; i++) { const c = pick(['#ff4a4a', '#ffd24a', '#5fb8ff', '#6dff9a']), q = (rnd() - .5) * w * .85, r = y + .12 + rnd() * (h - .4), e = i % 2; k.box(e ? x + q : x + w / 2, r, e ? z + w / 2 : z + q, .2, .2, .2, c, 3).light(e ? x + q : x + w / 2 + .1, r + .1, e ? z + w / 2 + .1 : z + q, 1.5, c, 1); }
+      });
+      k.box(x, 4.7, z, .55, .55, .55, '#ffe66a', 3).light(x, 5, z, 6, '#ffd24a', 0);
+    });
+    [[-3.2, 3.2, '#e2352b', '#ffc93c'], [-4.4, 3.1, '#3f7bf0', '#ffffff'], [-5.5, 2.1, '#35a86a', '#ffc93c']].forEach(([a, b, c, r]) => put(a, b, (x, z) => k.box(x, 0, z, .7, .6, .7, c).box(x, 0, z, .74, .63, .18, r).box(x, 0, z, .18, .63, .74, r)));
+    /* a player in the burning crown, and a snowman for company */
+    put(-1.3, 4.4, (x, z) => { person(k, x, z, '#2a7a78', '#f0bd92', '#a0522d'); k.box(x, 1.36, z, .5, .12, .48, '#ffc93c', 3); [[.2, .2], [-.2, .2], [.2, -.2]].forEach(([p, q]) => k.box(x + p, 1.48, z + q, .12, .3, .12, '#ff6a2a', 3)); k.light(x, 1.6, z, 3, '#ff8a3c', 0); });
+    put(-2.6, 5.4, (x, z) => k.box(x, 0, z, .9, .8, .9, '#ffffff').box(x, .8, z, .66, .6, .66, '#ffffff').box(x, .76, z, .74, .16, .74, '#e2352b').box(x, 1.4, z, .5, .14, .5, '#e2352b').box(x, 1.54, z, .3, .3, .3, '#e2352b').box(x + .34, 1.1, z + .1, .16, .12, .12, '#ff8a2c').box(x + .1, 1.1, z + .34, .12, .12, .16, '#ff8a2c'));
+    /* snowy pines at the back */
+    [[-1.9, -4.6, 1], [5.2, -2.4, .95], [3.9, -4.4, 1.15], [-4.6, -3.2, .8], [6.4, -.4, .7]].forEach(([a, b, v]) => put(a, b, (x, z) => { k.box(x, 0, z, .35 * v, .8 * v, .35 * v, '#5b3a29'); [[2, .6], [1.5, 1.5], [1, 2.4], [.5, 3.2]].forEach(([w, y]) => k.box(x, y * v, z, w * v, .75 * v, w * v, '#2f5f58', 0, .05).box(x, (y + .73) * v, z, w * .94 * v, .13, w * .94 * v, '#eef3ff')); }));
+    [[.2, 6.2], [-6.5, 0], [6.6, 1.4]].forEach(([a, b]) => put(a, b, (x, z) => lamp(k, x, z, 1.7)));
+  });
+  zone('everdusk', 0, -3, 0, 12, 14, 12, { go: '#everdusk' });
+
   later.forEach(f => f());
 
   /* ---------- Clouds: built from blocks, photographed once, then drawn as flat pictures coloured by the time of day ---------- */
@@ -956,7 +992,7 @@ function makeWorld(canvas, still) {
       }
       const from = el.querySelector('.acts').offsetTop + el.querySelector('.acts').offsetHeight, room = Hh - from - 62;
       dawn = room / W < 1.05 ? 'near' : 'tall';
-      const [up, down, wide] = dawn === 'near' ? [23.5, 23, 60] : [25, 31, 35], k = Math.max(3, Math.min(W / wide, room / (up + down)));
+      const [up, down, wide] = dawn === 'near' ? [23.5, 34, 60] : [25, 39, 35], k = Math.max(3, Math.min(W / wide, room / (up + down)));
       s.tall = [.5, (from + 40 + room * .40) / Hh];
       return { k, x: .49, y: (from + 46 + up * k + Math.max(0, room - (up + down) * k) / 2) / Hh, at, spread: 0, free: [0, 1, from / Hh + .06, .9], text: [-1, 2, .33, from / Hh] };
     }
@@ -982,7 +1018,7 @@ function makeWorld(canvas, still) {
     return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * Hh];
   }
 
-  /* u runs 0..6: whole numbers are stops, fractions are the flight between two of them. */
+  /* u runs 0..7: whole numbers are stops, fractions are the flight between two of them. */
   /* the movie frames each stop in the middle of the screen, with no words to keep clear of */
   const SPOT = (([x, z]) => new T.Vector3(x, 0, z))(flat(-17, 21));
   function reel(i) {
@@ -1118,11 +1154,11 @@ function makeWorld(canvas, still) {
     tick++;
     if (u !== cur || cine && tick % 2 || tick % (a.spread || b.spread ? 2 : 8) === 0) sun.shadow.needsUpdate = true;
     /* the sun moves with the day. Between the last sunset and the night it goes down behind the clouds, and the moon comes up on the other side */
-    const oa = tallView && A.tall || A.orb, ob = tallView && B.tall || B.orb, big = s => tallView ? s.rt * W : s.r * Math.min(Hh, W * .6), ra = big(A), rb = big(B), swap = A.isle === 'ride' && j !== i, late = swap && f > .5;
+    const oa = tallView && A.tall || A.orb, ob = tallView && B.tall || B.orb, big = s => tallView ? s.rt * W : s.r * Math.min(Hh, W * .6), ra = big(A), rb = big(B), swap = A.isle === 'everdusk' && j !== i, late = swap && f > .5;
     const orb = swap ? [(late ? ob : oa)[0] * W, late ? lerp(ob[1] + 1.1, ob[1], glide((f - .5) * 2)) * Hh : lerp(oa[1], oa[1] + .75, (f * 2) ** 2) * Hh, late ? rb : ra] : [lerp(oa[0], ob[0], f) * W, lerp(oa[1], ob[1], f) * Hh, lerp(ra, rb, f)];
     orb[1] += lift * Hh;
     const dcol = swap ? (late ? Q : P).d : hue('d'), fcol = swap ? (late ? Q : P).e : hue('e'); U.at.value.set(orb[0] * ratio, (Hh - orb[1]) * ratio); U.amt.value = n('glow') * (1 - jam); U.rad.value = orb[2] / Hh;
-    discU.box.value.set(...orb); discU.view.value.set(W, Hh); discU.col.value.set(dcol[0] / 255, dcol[1] / 255, dcol[2] / 255); discU.foot.value.set(fcol[0] / 255, fcol[1] / 255, fcol[2] / 255); discU.moon.value = swap ? +late : u > 4.5 ? 1 : 0; discU.cell.value = tallView ? 5 : clamp(W / 190, 6, 10); discU.much.value = 1 - jam; disc.visible = jam < .99; screenU.dpr.value = ratio;
+    discU.box.value.set(...orb); discU.view.value.set(W, Hh); discU.col.value.set(dcol[0] / 255, dcol[1] / 255, dcol[2] / 255); discU.foot.value.set(fcol[0] / 255, fcol[1] / 255, fcol[2] / 255); discU.moon.value = swap ? +late : u > 5.5 ? 1 : 0; discU.cell.value = tallView ? 5 : clamp(W / 190, 6, 10); discU.much.value = 1 - jam; disc.visible = jam < .99; screenU.dpr.value = ratio;
     screenU.much.value = Math.max(n('stars'), jam); screenU.lift.value = lift; screenU.text.value.set(...text); stars.visible = screenU.much.value > .02;
     
     gl.render(scene, cam);

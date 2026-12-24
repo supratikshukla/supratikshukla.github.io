@@ -39,6 +39,10 @@
     pin: ['..rrrrr..', '.rrrrrrr.', 'rrrwwwrrr', 'rrwwwwwrr', 'rrrwwwrrr', '.rrrrrrr.', '..rrrrr..', '...rrr...', '....r....', '.ddddddd.'],
     phone: ['.kkkkkkk.', '.kccccck.', '.kcccwck.', '.kccwcck.', '.kcwccck.', '.kccccck.', '.kccccck.', '.kkkkkkk.', '.kkkskkk.', '.kkkkkkk.'],
     shop: ['nnnnnnnnnn', 'rwrwrwrwrw', 'rwrwrwrwrw', '.w.r.w.r..', '.ffffffff.', '.fccffnnf.', '.fccffnnf.', '.fffffnnf.', 'ssssssssss'],
+    play: ['kkkkkkkkkk', 'kddddddddk', 'kddwwddddk', 'kddwwwwddk', 'kddwwwwwdk', 'kddwwwwddk', 'kddwwddddk', 'kddddddddk', 'kkkkkkkkkk', '.oooooooo.'],
+    box: ['...yyyy...', 'nnnnyynnnn', 'noonyynoon', 'nnnnyynnnn', 'kkkkyykkkk', 'noonyynoon', 'noonyynoon', 'nnnnnnnnnn'],
+    crown: ['..........', '.r..yy..r.', '.o..oo..o.', 'yy.yyyy.yy', 'yyyyyyyyyy', 'yryyccyyry', 'yyyyyyyyyy', 'oooooooooo'],
+    dusk: ['....pp....', 'gggggggggg', 'oogoooggoo', 'ooo.......', 'pppggggg..', 'ppp...yy..', 'pppgggggg.', 'bbbbbbbbbb', '.bbbbbbb..', '...bb.....'],
     burger: ['..oooooo..', '.oowoowoo.', 'oooooooooo', 'gggggggggg', 'nnnnnnnnnn', 'yyyynnyyyy', 'rrrrrrrrrr', 'oooooooooo', '.oooooooo.']
   };
   const px = n => { const g = PX[n], w = g[0].length, h = g.length, s = Math.max(w, h); return `<svg viewBox="${(w - s) / 2} ${(h - s) / 2} ${s} ${s}" shape-rendering="crispEdges" aria-hidden="true">${g.map((r, y) => r.replace(/([a-z])\1*/g, (m, c, x) => `<path fill="${PAL[c]}" d="M${x} ${y}h${m.length}v1h-${m.length}z"/>`).replace(/\./g, '')).join('')}</svg>`; };
@@ -158,8 +162,8 @@
     measure();
 
     /* signposts */
-    const tags = $('#tags'), targets = { yeetly: '#yeetly', street: '#websites', food: '#apps', ride: '#rides', servers: '#servers' };
-    const flags = { yeetly: ['chat', '#2f7a63'], street: ['shop', '#3f9df0'], food: ['burger', '#c7365a'], ride: ['car', '#4a3a8c'], servers: ['stack', '#2c3f94'] };
+    const tags = $('#tags'), targets = { yeetly: '#yeetly', street: '#websites', food: '#apps', ride: '#rides', everdusk: '#everdusk', servers: '#servers' };
+    const flags = { yeetly: ['chat', '#2f7a63'], street: ['shop', '#3f9df0'], food: ['burger', '#c7365a'], ride: ['car', '#4a3a8c'], everdusk: ['dusk', '#4b1f52'], servers: ['stack', '#2c3f94'] };
     tags.innerHTML = Object.entries(world.isles).map(([k, o]) => `<a href="${targets[k]}" tabindex="-1" data-i="${k}" style="--c:${flags[k][1]}"><i>${px(flags[k][0])}</i><b>${o.label}</b><span>${o.sub}</span></a>`).join('');
     const posts = [...tags.children];
 

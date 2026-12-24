@@ -7,8 +7,9 @@ const LINES = [
   [12.2, 15.8, 'I built a place for friends to talk.'],
   [18.0, 21.8, 'A street with 30 shops, all open.'],
   [23.8, 27.2, 'An app that brings dinner. Top secret.'],
-  [28.8, 32.2, 'An app that takes you home. Also top secret.'],
-  [34.0, 37.8, 'And 22 worlds that never sleep.'],
+  [28.4, 31.0, 'An app that takes you home. Also top secret.'],
+  [32.2, 34.9, 'My own Minecraft client. One more game?'],
+  [35.9, 38.4, 'And 22 worlds that never sleep.'],
   [39.4, 41.4, 'It was all going so well.'],
   [42.2, 44.8, 'Then the dragon came.'],
   [48.8, 51.0, 'So I picked up a block.'],
@@ -17,8 +18,8 @@ const LINES = [
 ];
 const FILM = {
   title: [1.0, 4.2], drops: [6.0, 7.9, 8.4, 8.9, 9.4, 9.9], roar: [41.6, 44.2], bang: 46, lift: [48.6, 51.0], slam: 51.2, sparks: 54.4, end: 63, sound: 72,
-  /* where the camera is: 0 opening sky, 1 Yeetly, 2 street, 3 food, 4 cabs, 5 servers, 6 everything at night */
-  way: [[0, 0], [10.4, 0], [12.6, 1], [16, 1], [18, 2], [22, 2], [23.8, 3], [27.2, 3], [29, 4], [32.4, 4], [34.2, 5], [38, 5], [40.2, 6], [999, 6]]
+  /* where the camera is: 0 opening sky, 1 Yeetly, 2 street, 3 food, 4 cabs, 5 Everdusk, 6 servers, 7 everything at night */
+  way: [[0, 0], [10.4, 0], [12.6, 1], [16, 1], [18, 2], [22, 2], [23.8, 3], [27.2, 3], [29, 4], [31.0, 4], [32.4, 5], [34.8, 5], [36.2, 6], [38.3, 6], [40.2, 7], [999, 7]]
 };
 
 function makeMovie(world, hooks) {
@@ -60,8 +61,9 @@ function makeMovie(world, hooks) {
     if (t >= 12 && t < 17) { c.zoom = mix(1, 1.16, (t - 12) / 4.5); c.az = mix(8, -8, (t - 11) / 6); }
     if (t >= 16.5 && t < 23.5) { const q = span(t, 16.8, 23.4, 1.4); c.zoom = mix(1.16 * (1 - ramp(t, 16.5, 17.5)) + ramp(t, 16.5, 17.5), 1.75, q); c.ox = mix(.30, -.30, ramp(t, 17.2, 22.8)) * q; c.oy = mix(-.02, .06, (t - 17) / 6) * q; c.az = -8 * (1 - q); }
     if (t >= 23.4 && t < 28) { const q = span(t, 23.4, 28.4, 1); c.zoom = mix(1, 1.3, q); c.az = mix(-9, 9, (t - 23.4) / 4.6) * q; }
-    if (t >= 28 && t < 33.4) { const q = span(t, 28.4, 33.4, 1); c.zoom = mix(1, 1.28, q); c.az = mix(10, -10, (t - 28.4) / 5) * q; c.oy = .05 * q; }
-    if (t >= 33.4 && t < 39.4) { const q = span(t, 33.4, 39.4, 1); c.zoom = mix(1, 1.34, q); c.az = mix(-14, 14, (t - 33.4) / 6) * q; c.el = -4 * q; }
+    if (t >= 28 && t < 31.8) { const q = span(t, 28.4, 31.8, 1); c.zoom = mix(1, 1.28, q); c.az = mix(10, -10, (t - 28.4) / 3.4) * q; c.oy = .05 * q; }
+    if (t >= 31.8 && t < 35.6) { const q = span(t, 31.8, 35.6, 1); c.zoom = mix(.92, 1.06, q); c.az = mix(-9, 9, (t - 31.8) / 3.8) * q; }
+    if (t >= 35.6 && t < 39.4) { const q = span(t, 35.6, 39.4, 1); c.zoom = mix(1, 1.34, q); c.az = mix(-12, 12, (t - 35.6) / 3.8) * q; c.el = -4 * q; }
     /* the dragon */
     if (t > 40.6 && t < 49) {
       const dive = ramp(t, 43.6, 45.2), gone = t > 46.6, a = (t - 40.6) * 1.15;
@@ -71,7 +73,7 @@ function makeMovie(world, hooks) {
     /* bang, and quiet */
     const e = t - F.bang;
     if (late) {
-      const out = (e < .5 ? .62 * (1 - (1 - e / .5) ** 3) : .62) + ramp(e, .5, 2.3) * .33, home = i => 1 - ramp(t, F.slam + .1 + i * .28, F.slam + 2.9 + i * .28), order = ['yeetly', 'street', 'food', 'ride', 'servers'];
+      const out = (e < .5 ? .62 * (1 - (1 - e / .5) ** 3) : .62) + ramp(e, .5, 2.3) * .33, home = i => 1 - ramp(t, F.slam + .1 + i * .28, F.slam + 2.9 + i * .28), order = ['yeetly', 'street', 'food', 'ride', 'everdusk', 'servers'];
       c.loose = name => out * home(order.indexOf(name));
       /* the golden block lights the dark */
       c.glow = ramp(t, 47.7, 49.2) * (1 - ramp(t, 51.8, 53.6));

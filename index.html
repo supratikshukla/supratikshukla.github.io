@@ -9,8 +9,8 @@ history.scrollRestoration = 'manual';
 if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 addEventListener('pageshow', e => { if (e.persisted) scrollTo({ top: 0, behavior: 'instant' }); });
 </script>
-<meta name="claude:search" content="Portfolio website of a full-stack developer, drawn as a 3D voxel archipelago of floating islands. Scrolling flies the camera from island to island while the day passes from dawn to midnight. Shows a chat app, a street of 30 websites as shopfronts, two private apps, Minecraft networks and contact details. Also: personal site, developer resume, isometric block world.">
-<meta name="description" content="Full-stack developer. A chat app, 30 websites, a food delivery app, a cab booking app and 22 Minecraft networks, shown as a floating world you can fly through.">
+<meta name="claude:search" content="Portfolio website of a full-stack developer, drawn as a 3D voxel archipelago of floating islands. Scrolling flies the camera from island to island while the day passes from dawn to midnight. Shows a chat app, a street of 30 websites as shopfronts, two private apps, the Everdusk Minecraft client, Minecraft networks and contact details. Also: personal site, developer resume, isometric block world.">
+<meta name="description" content="Full-stack developer. A chat app, 30 websites, a food delivery app, a cab booking app, a Minecraft client and 22 Minecraft networks, shown as a floating world you can fly through.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#33509f">
 <meta property="og:title" content="Supratik Shukla, full-stack developer">
@@ -41,6 +41,7 @@ addEventListener('pageshow', e => { if (e.persisted) scrollTo({ top: 0, behavior
     <a href="#yeetly">Yeetly</a>
     <a href="#websites">Websites</a>
     <a href="#apps">Apps</a>
+    <a href="#everdusk">Everdusk</a>
     <a href="#servers">Servers</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -121,6 +122,22 @@ addEventListener('pageshow', e => { if (e.persisted) scrollTo({ top: 0, behavior
     </div>
   </section>
 
+  <section id="everdusk" class="stop right">
+    <div class="copy">
+      <h2>Everdusk</h2>
+      <p>A launcher and client for Minecraft: Java Edition, written in Rust. Pick any release since 1.0, press Play, and it sets up the speed mods that fit.</p>
+      <ul class="slots">
+        <li><i data-px="play"></i>Launcher</li>
+        <li><i data-px="chip"></i>Speed mods</li>
+        <li><i data-px="box"></i>Mods</li>
+        <li><i data-px="crown"></i>Wardrobe</li>
+        <li><i data-px="heart"></i>Friends</li>
+      </ul>
+      <p>It's free for Windows 10 and 11. You can try the real game menu on its website before you download it.</p>
+      <p class="acts"><a class="btn" href="https://playeverdusk.github.io/" target="_blank" rel="noopener">Try Everdusk</a></p>
+    </div>
+  </section>
+
   <section id="servers" class="stop right">
     <div class="copy">
       <h2>22 Minecraft networks</h2>
@@ -137,7 +154,7 @@ addEventListener('pageshow', e => { if (e.persisted) scrollTo({ top: 0, behavior
         <li><i data-px="chat"></i><span>Discord</span><b id="disc">its_over_ig</b><button id="copy" class="btn" type="button">Copy username</button></li>
         <li><i data-px="phone"></i><span>Phone</span><a href="tel:+919794504444"><b>+91 97945 04444</b></a></li>
       </ul>
-      <p class="links"><a href="https://yeetly-web.onrender.com/" target="_blank" rel="noopener">Yeetly</a><a href="https://supratik-work.netlify.app/" target="_blank" rel="noopener">All websites</a><a href="https://supraresume.carrd.co/" target="_blank" rel="noopener">Résumé</a></p>
+      <p class="links"><a href="https://yeetly-web.onrender.com/" target="_blank" rel="noopener">Yeetly</a><a href="https://playeverdusk.github.io/" target="_blank" rel="noopener">Everdusk</a><a href="https://supratik-work.netlify.app/" target="_blank" rel="noopener">All websites</a><a href="https://supraresume.carrd.co/" target="_blank" rel="noopener">Résumé</a></p>
       <p class="toy">Before you go, <span class="mouse">click</span><span class="touch">tap</span> any island to leave a block on it, or the sky to set off a firework. <button id="clear" class="txt" type="button" hidden>Clear my blocks</button></p>
     </div>
   </section>

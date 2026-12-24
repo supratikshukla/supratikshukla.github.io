@@ -121,6 +121,8 @@ h1, h2 { text-shadow: 0 .012em 0 var(--lip), 0 .024em 0 var(--lip), 0 .036em 0 v
 #websites { --ink: var(--deep); --lip: #e8f8ff; --sky: linear-gradient(#6fc8f8, #e4f7ff); }
 #apps { --ink: var(--umber); --lip: #ffe0a0; --sky: linear-gradient(#ff9a52, #ffe49c); }
 #rides { --ink: #fff; --lip: #d4577c; --sky: linear-gradient(#27185a, #a23069); }
+#everdusk { --ink: #fff; --lip: #a8324f; --sky: linear-gradient(#2a1650, #b23a5e 60%, #ffa545); }
+#everdusk .copy p:not(.acts), #everdusk .slots { text-shadow: 0 1px 7px rgb(42 16 70 / .75); }
 #servers { --ink: #fff; --lip: #5468d8; --sky: linear-gradient(#060c2e, #1a2c78 60%, #3f3c94); }
 #contact { --ink: #fff; --lip: #2f8f86; --sky: linear-gradient(#040822, #0f1f5a 60%, #1d4470); height: 130svh; }
 html:not(.gl) .stop { background: var(--sky); height: auto; }
@@ -140,7 +142,7 @@ html:not(.gl) .stop { background: var(--sky); height: auto; }
 .slots a:hover i { background: color-mix(in srgb, var(--slot) 75%, #fff); }
 .slots a:hover svg { transform: translateY(-3px); }
 .slots svg { transition: transform .15s; }
-#yeetly { --slot: #1f5748; } #websites { --slot: #0f5c94; } #apps { --slot: #a3362f; } #rides { --slot: #45206e; } #contact { --slot: #1c4274; }
+#yeetly { --slot: #1f5748; } #websites { --slot: #0f5c94; } #apps { --slot: #a3362f; } #rides { --slot: #45206e; } #everdusk { --slot: #4b1f52; } #contact { --slot: #1c4274; }
 #aisles li { width: 84px; }
 /* a trip: slots joined by a dotted road */
 .trip li { position: relative; width: 96px; }
@@ -263,6 +265,10 @@ html:not(.gl) .stop { background: var(--sky); height: auto; }
   .slots li { width: 72px; }
   #aisles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; width: 100%; font-size: 12.5px; }
   #aisles li { width: auto; }
+  #everdusk .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; width: 100%; font-size: 12.5px; }
+  #everdusk .slots li { width: auto; }
+  /* six links don't fit beside the film button. Apps is still a stop on the way down */
+  @media (max-width: 480px) { #bar nav a[href="#apps"] { display: none; } }
   .slots i { width: 48px; height: 48px; margin-bottom: 5px; } .slots svg { width: 30px; height: 30px; }
   #yeetly .slots { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 18px; font-size: 14px; }
   #yeetly .slots li { width: auto; display: flex; align-items: center; gap: 9px; }
@@ -309,7 +315,8 @@ html:not(.gl) .stop { background: var(--sky); height: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 /* the very smallest phones: the first stop is one swipe away, so its link makes room */
-@media (max-width: 345px) { #bar nav a:first-child { display: none; } }
+@media (max-width: 379px) { #bar nav a:first-child { display: none; } }
+@media (max-width: 860px) { #bar .home { display: none; } }
 
 /* Netlify's free plan puts a badge in the bottom right corner, in a frame of 197 by 64. While it is there, everything else keeps clear of it.
    Turn the badge off and all of this stops applying by itself. */

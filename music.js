@@ -52,7 +52,7 @@ function filmScore(ctx, out, t0, F) {
   F.drops.forEach((t, i) => { kick(t, .5); note('square', 60 + [0, 4, 7, 12, 16, 19][i], t, .16, .09, echo); });
   [4, 6, 8].forEach((t, i) => bar(i, t, 0));
   for (let i = 0, t = 10; t < 40; i++, t += 2) bar(i, t, t < 18 ? 1 : 2);
-  [10.4, 16, 22, 27.2, 32.4].forEach(t => wash(t, 1.9, .10, 300, 3200));
+  [10.4, 16, 22, 27.2, 31, 34.8].forEach(t => wash(t, 1.9, .10, 300, 3200));
   /* the dragon */
   for (let t = 40; t < 44; t += 1) { kick(t, .5); kick(t + .22, .3); } for (let t = 44; t < 45.8; t += .25) kick(t, .5);
   [[33, 40, 5.9], [34, 42, 3.9], [40, 43, 2.9]].forEach(([m, t, l]) => note('sawtooth', m, t, l, .10)); for (let i = 0; i < 14; i++) note('sawtooth', 57 + i, 44 + i * .13, .14, .045);
